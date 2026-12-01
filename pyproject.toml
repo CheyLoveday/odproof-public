@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odproof"
+version = "0.1.0rc1"
+description = "A small source-bound Lean verification workflow"
+readme = "docs/public-release/README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/CheyLoveday/odproof-public"
+
+[project.optional-dependencies]
+modal = ["modal==1.6.4"]
+
+[project.scripts]
+odproof = "formal_code.cli:main"
+formal-code = "formal_code.cli:main"
+
+[tool.setuptools.package-data]
+formal_code = ["claim_contracts.json", "lean/*.lean"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+  "src",
+  ".agents/skills/link-management/scripts",
+  ".agents/skills/skill-tester/scripts",
+]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/formal_code"]

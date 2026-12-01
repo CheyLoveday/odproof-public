@@ -1,0 +1,4 @@
+name = "odproof_demo"
+
+[[lean_lib]]
+name = "Demo"

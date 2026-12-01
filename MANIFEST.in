@@ -1,0 +1,4 @@
+include docs/public-release/README.md
+graft examples
+graft tests
+global-exclude __pycache__ *.py[cod] .DS_Store

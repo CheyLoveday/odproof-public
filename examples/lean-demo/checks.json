@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "id": "demo",
+      "requires": [],
+      "module": "Demo"
+    },
+    {
+      "id": "answer",
+      "requires": [
+        "demo"
+      ],
+      "scratch": "scratch/Answer.lean",
+      "sha256": "8452589852a7265da5facf21184f703231bc1acb88e52b453ca9f681d0c19680",
+      "axioms": {
+        "Demo.answer": []
+      },
+      "type_witnesses": {
+        "Demo.answer": "Witness.answer"
+      }
+    }
+  ]
+}
